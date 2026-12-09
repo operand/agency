@@ -225,9 +225,10 @@ space.add(OpenAIFunctionAgent,
 ```
 
 If you inspect [the
-implementation](https://github.com/operand/agency/tree/main/agency/agents/demo_agent.py)
-of `OpenAIFunctionAgent`, you'll see that this agent uses the `after_add`
-callback to immediately request help information from the other agents in the
+implementation](https://github.com/operand/agency/blob/main/examples/demo/agents/openai_function_agent.py)
+of `OpenAIFunctionAgent`, you'll see that it inherits the
+[`HelpMethods.after_add` callback](https://github.com/operand/agency/blob/main/examples/demo/agents/mixins/help_methods.py)
+to immediately request help information from the other agents in the
 space when added. It later uses that information to provide a list of functions
 to the OpenAI function calling API, allowing the LLM to see agent actions as
 functions it may invoke.
